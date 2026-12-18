@@ -18,17 +18,17 @@ class LoginController extends Controller
         'admin' => [
             'password' => 'password123',
             'role' => 'admin',
-            'name' => 'Kepala Sekolah (Admin)',
+            'name' => 'Ustadz Abdullah, S.Pd',
         ],
         'ustadz' => [
             'password' => 'password123',
             'role' => 'ustadz',
-            'name' => 'Ustadz Ahmad',
+            'name' => 'Ustadz Fauzan',
         ],
         'wali' => [
             'password' => 'password123',
             'role' => 'wali_murid',
-            'name' => 'Bapak Hendra (Wali)',
+            'name' => 'H. Rahmat Santoso',
         ],
     ];
 

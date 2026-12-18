@@ -11,7 +11,7 @@ class LoginPageTest extends TestCase
         $response = $this->get('/login');
 
         $response->assertOk();
-        $response->assertSee('Masuk ke Akun Anda');
+        $response->assertSee('Masuk ke SIMTRA');
         $response->assertSee('Username');
         $response->assertSee('Kata Sandi');
     }

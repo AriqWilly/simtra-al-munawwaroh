@@ -16,14 +16,14 @@
             $currentRole = $role ?? 'admin';
             $currentMenu = $activeMenu ?? 'dashboard';
             $userDisplay = $userName ?? match ($currentRole) {
-                'ustadz' => 'Ustadz Ahmad',
-                'wali_murid' => 'Bapak Hendra (Wali)',
-                default => 'Kepala Sekolah (Admin)',
+                'ustadz' => 'Ustadz Fauzan',
+                'wali_murid' => 'H. Rahmat Santoso',
+                default => 'Ustadz Abdullah, S.Pd',
             };
         @endphp
 
         <div class="flex min-h-screen">
-            <x-sidebar :role="$currentRole" :active-menu="$currentMenu" />
+            <x-sidebar :role="$currentRole" :active-menu="$currentMenu" :user-name="$userDisplay" />
 
             <div class="flex min-w-0 flex-1 flex-col">
                 {{-- Top Header --}}
@@ -40,49 +40,51 @@
                             </svg>
                         </button>
 
-                        <div>
-                            <h1 class="text-base font-semibold text-slate-900 sm:text-lg">
-                                @yield('page-title', 'Dashboard')
-                            </h1>
-                            <p class="hidden text-xs text-slate-500 sm:block">
-                                @yield('page-subtitle', 'Sistem Informasi Manajemen Terpadu Al-Munawwaroh')
-                            </p>
+                        <div class="flex items-center gap-2 text-xs text-slate-500 sm:text-sm">
+                            <span class="hidden text-slate-400 sm:inline">SIMTRA</span>
+                            <span class="hidden text-slate-300 sm:inline">&rsaquo;</span>
+                            <span class="font-semibold text-slate-800">@yield('breadcrumb', 'Dashboard')</span>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2.5 sm:gap-3">
                         {{-- Switcher preview role sementara sebelum integrasi backend Auth --}}
                         <div class="hidden items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1 md:flex">
                             @foreach (['admin' => 'Admin', 'ustadz' => 'Ustadz', 'wali_murid' => 'Wali Murid'] as $roleKey => $roleText)
                                 <a
                                     href="{{ route('dashboard', ['role' => $roleKey]) }}"
-                                    class="rounded-md px-2.5 py-1 text-xs font-medium transition {{ $currentRole === $roleKey ? 'bg-emerald-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900' }}"
+                                    class="rounded-md px-2.5 py-1 text-xs font-medium transition {{ $currentRole === $roleKey ? 'bg-emerald-700 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900' }}"
                                 >
                                     {{ $roleText }}
                                 </a>
                             @endforeach
                         </div>
 
-                        <div class="flex items-center gap-2.5 rounded-full border border-slate-200 bg-white py-1 pr-3 pl-1.5">
-                            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-700">
-                                {{ strtoupper(substr($userDisplay, 0, 1)) }}
-                            </span>
-                            <span class="hidden text-xs font-medium text-slate-700 sm:inline">
-                                {{ $userDisplay }}
-                            </span>
+                        <div class="hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600 sm:flex">
+                            <svg class="h-3.5 w-3.5 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <span>{{ now()->format('d M Y') }}</span>
                         </div>
 
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button
-                                type="submit"
-                                class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
-                            >
-                                Keluar
-                            </button>
-                        </form>
+                        <div class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-800 text-xs font-bold text-white" title="{{ $userDisplay }}">
+                            {{ strtoupper(substr($userDisplay, 0, 1)) }}
+                        </div>
                     </div>
                 </header>
+
+                {{-- Role switcher untuk layar mobile --}}
+                <div class="flex items-center gap-1.5 border-b border-slate-200 bg-white px-4 py-2 md:hidden">
+                    <span class="text-[11px] font-medium text-slate-500">Preview:</span>
+                    @foreach (['admin' => 'Admin', 'ustadz' => 'Ustadz', 'wali_murid' => 'Wali Murid'] as $roleKey => $roleText)
+                        <a
+                            href="{{ route('dashboard', ['role' => $roleKey]) }}"
+                            class="rounded-md px-2.5 py-1 text-[11px] font-semibold transition {{ $currentRole === $roleKey ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-600' }}"
+                        >
+                            {{ $roleText }}
+                        </a>
+                    @endforeach
+                </div>
 
                 {{-- Main Content --}}
                 <main class="flex-1 p-4 sm:p-6">

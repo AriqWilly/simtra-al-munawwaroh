@@ -11,10 +11,11 @@ class UiLayoutTest extends TestCase
         $response = $this->get('/dashboard?role=admin');
 
         $response->assertOk();
-        $response->assertSee('Admin / Kepala Sekolah');
-        $response->assertSee('Data Santri (7 Jenjang)');
+        $response->assertSee('Data Master Santri');
         $response->assertSee('Relasi Family / Sibling ID');
-        $response->assertSee('186 Santri');
+        $response->assertSee('Ringkasan Eksekutif &amp; Operasional Yayasan', false);
+        $response->assertSee('684 Santri');
+        $response->assertSee('Sebaran Santri &amp; Progres Infaq (7 Jenjang)', false);
     }
 
     public function test_dashboard_renders_sidebar_and_cards_for_ustadz_role(): void
@@ -22,10 +23,10 @@ class UiLayoutTest extends TestCase
         $response = $this->get('/dashboard?role=ustadz');
 
         $response->assertOk();
-        $response->assertSee('Ustadz / Wali Kelas');
-        $response->assertSee('Input Setoran Infaq');
-        $response->assertSee('Presensi Harian Santri');
-        $response->assertSee('TPQ A');
+        $response->assertSee('Setoran Infaq (Adik-Kakak)');
+        $response->assertSee('Presensi Harian');
+        $response->assertSee('Ringkasan Operasional Kelas Ampuan');
+        $response->assertSee('TPQ B');
     }
 
     public function test_dashboard_renders_sidebar_and_cards_for_wali_murid_role(): void
@@ -33,9 +34,10 @@ class UiLayoutTest extends TestCase
         $response = $this->get('/dashboard?role=wali_murid');
 
         $response->assertOk();
-        $response->assertSee('Wali Murid / Santri');
-        $response->assertSee('Riwayat Infaq Keluarga');
-        $response->assertSee('Progres Mengaji & Nilai');
-        $response->assertSee('FAM-0012');
+        $response->assertSee('Infaq Keluarga');
+        $response->assertSee('Perkembangan Mengaji');
+        $response->assertSee('FAM-2024-089');
+        $response->assertSee('Ahmad Farhan');
+        $response->assertSee('Zaskia Nur');
     }
 }
