@@ -71,6 +71,16 @@
                                 {{ $userDisplay }}
                             </span>
                         </div>
+
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button
+                                type="submit"
+                                class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+                            >
+                                Keluar
+                            </button>
+                        </form>
                     </div>
                 </header>
 
