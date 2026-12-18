@@ -48,7 +48,7 @@
 
 <aside
     id="app-sidebar"
-    class="fixed inset-y-0 left-0 z-40 flex w-68 -translate-x-full flex-col bg-emerald-900 text-white transition-transform duration-200 ease-in-out lg:static lg:translate-x-0"
+    class="fixed inset-y-0 left-0 z-40 flex w-68 -translate-x-full flex-col bg-emerald-900 text-white transition-transform duration-200 ease-in-out lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0"
     aria-label="Navigasi Sidebar"
 >
     {{-- Brand Header --}}
